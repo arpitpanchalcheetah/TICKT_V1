@@ -1,0 +1,58 @@
+# --- Secrets & environment ---
+.env
+.env.*
+.env.save
+!.env.example
+*.pem
+*.key
+secrets/
+
+# --- Node / npm ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Next.js (frontend) ---
+.next/
+out/
+build/
+dist/
+
+# --- Hardhat (contracts) ---
+artifacts/
+cache/
+typechain/
+typechain-types/
+coverage/
+coverage.json
+
+# --- TypeScript ---
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Runtime / user-uploaded data ---
+backend/uploads/
+uploads/
+*.sqlite
+*.db
+
+# --- Logs ---
+logs/
+*.log
+
+# --- Editors / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+
+# --- Misc ---
+.cache/
+.parcel-cache/
+.eslintcache

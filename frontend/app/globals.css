@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+:root {
+  /* ── Neon-Lime Dark Theme ── */
+  --bg-primary: #000000;
+  --bg-secondary: #080808;
+  --bg-card: #0a0a0a;
+  --bg-card-hover: #121212;
+  --bg-sidebar: #000000;
+  --border: rgba(200,238,68,0.12);
+  --border-light: rgba(200,238,68,0.22);
+
+  --lime: #DFFF00;
+  --lime-mid: #c8ee44;
+  --lime-dim: #a3c429;
+  --lime-glow: rgba(223, 255, 0, 0.15);
+  --lime-glow-strong: rgba(223, 255, 0, 0.3);
+
+  --accent-blue: #3b82f6;
+  --accent-purple: #7c3aed;
+
+  --text-primary: #f5f5f5;
+  --text-secondary: #9a9a9a;
+  --text-muted: #555555;
+
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #eab308;
+
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+
+  --sidebar-width: 200px;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), "Inter", Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: rgba(223,255,0,0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(223,255,0,0.35); }
+
+/* ══════════════════════════════
+   CARD
+   ══════════════════════════════ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.25s;
+}
+.card:hover {
+  border-color: var(--lime);
+  box-shadow: 0 0 28px var(--lime-glow);
+  transform: translateY(-3px);
+}
+
+/* ══════════════════════════════
+   BUTTONS
+   ══════════════════════════════ */
+.btn-primary {
+  background: var(--lime);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.4rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.25s;
+  letter-spacing: 0.02em;
+}
+.btn-primary:hover {
+  background: #eeff44;
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px var(--lime-glow-strong);
+}
+.btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-light);
+  border-radius: 10px;
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.btn-secondary:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+  box-shadow: 0 0 12px var(--lime-glow);
+}
+
+.btn-outline-lime {
+  background: transparent;
+  color: var(--lime);
+  border: 2px solid var(--lime);
+  border-radius: 10px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.btn-outline-lime:hover {
+  background: var(--lime);
+  color: #000;
+  box-shadow: 0 0 18px var(--lime-glow-strong);
+}
+
+.btn-neon-fill {
+  background: var(--lime);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 1.3rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.25s;
+  box-shadow: 0 0 12px var(--lime-glow);
+}
+.btn-neon-fill:hover {
+  box-shadow: 0 0 24px var(--lime-glow-strong);
+  transform: translateY(-1px);
+}
+
+/* ══════════════════════════════
+   INPUT
+   ══════════════════════════════ */
+.input-field {
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  color: var(--text-primary);
+  width: 100%;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.input-field:focus {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 3px var(--lime-glow), 0 0 16px var(--lime-glow);
+}
+.input-field::placeholder { color: var(--text-muted); }
+.input-field::-webkit-calendar-picker-indicator { filter: invert(0.8); cursor: pointer; }
+.input-field[type="date"],
+.input-field[type="time"],
+.input-field[type="datetime-local"] {
+  color-scheme: dark;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: text;
+  caret-color: var(--text-primary);
+}
+
+/* ══════════════════════════════
+   BADGES
+   ══════════════════════════════ */
+.badge-green {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 6px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.badge-red {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--red);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.badge-purple {
+  background: rgba(124, 58, 237, 0.12);
+  color: #a78bfa;
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  border-radius: 6px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.badge-lime {
+  background: var(--lime-glow);
+  color: var(--lime);
+  border: 1px solid rgba(223, 255, 0, 0.3);
+  border-radius: 6px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ══════════════════════════════
+   LAYOUT HELPERS
+   ══════════════════════════════ */
+.page-container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+.page-title {
+  font-size: 1.75rem; font-weight: 800; color: var(--text-primary);
+  margin-bottom: 1.5rem; letter-spacing: -0.02em;
+}
+.section-label {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.5rem;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+.gradient-text {
+  background: linear-gradient(135deg, var(--lime), #a3c429);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Leaflet map ── */
+.leaflet-container { cursor: grab !important; }
+.leaflet-container.leaflet-dragging { cursor: grabbing !important; }
+
+/* ── Trust bar ── */
+.trust-bar {
+  display: flex; justify-content: center; gap: 2.5rem; padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--border); background: var(--bg-secondary); flex-wrap: wrap;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 0.65rem;
+  background: rgba(223,255,0,0.04); border: 1px solid rgba(223,255,0,0.1);
+  border-radius: 14px; padding: 0.85rem 1.25rem;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.trust-item:hover {
+  border-color: rgba(223,255,0,0.25);
+  box-shadow: 0 0 16px var(--lime-glow);
+}
+.trust-item strong {
+  color: var(--lime); text-transform: uppercase;
+  font-size: 0.8rem; letter-spacing: 0.05em; font-weight: 900;
+}
+.trust-item p {
+  font-size: 0.72rem; color: var(--text-muted); margin-top: 0.05rem;
+}
+
+/* ── Horizontal scroll area ── */
+.scroll-row {
+  display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 0.5rem;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+}
+.scroll-row > * { scroll-snap-align: start; flex-shrink: 0; }
+.scroll-row::-webkit-scrollbar { height: 4px; }
+.scroll-row::-webkit-scrollbar-thumb { background: rgba(223,255,0,0.15); border-radius: 2px; }
+
+/* ── Category icon bubbles ── */
+.cat-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--lime-glow); display: flex; align-items: center;
+  justify-content: center; font-size: 0.85rem; flex-shrink: 0;
+}
+
+/* ── Animations ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes accordionIn {
+  from { opacity: 0; max-height: 0; }
+  to   { opacity: 1; max-height: 2000px; }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px var(--lime-glow); }
+  50% { box-shadow: 0 0 35px var(--lime-glow-strong); }
+}
